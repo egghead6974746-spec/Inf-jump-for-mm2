@@ -1,0 +1,29 @@
+-- MM2 Double Jump GUI (🦘)
+local UIS = game:GetService("UserInputService")
+local Player = game:GetService("Players").LocalPlayer
+local enabled = false
+local dbj = false
+
+-- Create UI
+local sg = Instance.new("ScreenGui", game.CoreGui)
+local f = Instance.new("Frame", sg)
+f.Size = UDim2.new(0, 150, 0, 80)
+f.Position = UDim2.new(0.5, -75, 0.5, -40)
+f.Draggable = true
+local b = Instance.new("TextButton", f)
+b.Size = UDim2.new(1, 0, 1, 0)
+b.Text = "🦘 Double Jump: OFF"
+
+-- Logic
+b.MouseButton1Click:Connect(function()
+    enabled = not enabled
+    b.Text = enabled and "🦘 Double Jump: ON" or "🦘 Double Jump: OFF"
+    b.BackgroundColor3 = enabled and Color3.new(0,1,0) or Color3.new(1,0,0)
+end)
+
+UIS.JumpRequest:Connect(function()
+    if enabled and Player.Character and Player.Character:FindFirstChild("Humanoid") then
+        Player.Character.Humanoid:ChangeState(Enum.HumanoidStateType.Jumping)
+    end
+end)
+
